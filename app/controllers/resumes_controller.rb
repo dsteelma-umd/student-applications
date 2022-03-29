@@ -24,7 +24,8 @@ class ResumesController < ApplicationController
     # only allow access to unsubmited resumes to same session that uploaded.
     # if a user if logged in, they can see if.
     if same_session? || logged_in?
-      send_file(@resume.file.path, disposition: 'attachment', filename: @resume.file_file_name)
+      attachment_file_path = ActiveStorage::Blob.service.path_for(@resume.file.key)
+      send_file(attachment_file_path, disposition: 'attachment', filename: @resume.file.attachment.filename.to_s)
     else
       render plain: 'forbidden', status: :forbidden, layout: false
     end
