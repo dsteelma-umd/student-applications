@@ -6,12 +6,16 @@ require "application_system_test_case"
 class SubmitProspectApplicationTest < ApplicationSystemTestCase
   test "starting an application" do
     visit "/"
+    assert_current_path "/"
+
     click_link "Apply!"
     assert page.has_content?("Please enter your Student ID and Semester You are Applying For")
   end
 
   test "won't go past directory id and semester information if the values are not present" do
     visit "/"
+    assert_current_path "/"
+
     click_link "Apply!"
     assert page.has_content?("Please enter your Student ID and Semester You are Applying For")
     click_button "Continue"
@@ -22,6 +26,8 @@ class SubmitProspectApplicationTest < ApplicationSystemTestCase
 
   test "won't go past contact information if the values are not present" do
     visit "/"
+    assert_current_path "/"
+
     click_link "Apply!"
 
     fill_in("Directory", with: "myIdentifier")
@@ -37,6 +43,8 @@ class SubmitProspectApplicationTest < ApplicationSystemTestCase
 
   test "that it can create contact information and proceed to next step" do
     visit "/"
+    assert_current_path "/"
+
     click_link "Apply!"
 
     fill_in("Directory", with: "myIdentifier")
@@ -68,6 +76,8 @@ class SubmitProspectApplicationTest < ApplicationSystemTestCase
 
   test "that it can keeps values while proceeding to next step or going back" do
     visit "/"
+    assert_current_path "/"
+
     click_link "Apply!"
 
     fill_in("Directory", with: "myIdentifier")
@@ -124,6 +134,8 @@ class SubmitProspectApplicationTest < ApplicationSystemTestCase
     page.set_rack_session(prospect_step: "comments_confirmation")
 
     visit new_prospect_path
+
+    assert_current_path new_prospect_path
     assert page.has_content?("Confirmation")
 
     # Attempt to submit without checking the confirmation checkbox or providing a signature

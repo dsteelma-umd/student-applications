@@ -7,6 +7,8 @@ class ContactInformationTest < ApplicationSystemTestCase
     # pretty boring test, since it's the exact same as out integration
     # test..just to get the ball rollin'
     visit root_path
+
+    assert_current_path root_path
     click_link "Apply!"
 
     fill_in("Directory", with: "myIdentifier")
@@ -36,6 +38,8 @@ class ContactInformationTest < ApplicationSystemTestCase
 
   test "user wants to add multiple addresses in the contact_information page" do
     visit root_path
+
+    assert_current_path root_path
     click_link "Apply!"
 
     fill_in("Directory", with: "myIdentifier")

@@ -7,6 +7,8 @@ class AdminDisableTest < ApplicationSystemTestCase
     page.current_window.resize_to(2048, 2048)
     User.create(cas_directory_id: "admin", name: "admin", admin: true)
     visit admin_prospects_path
+    assert_current_path admin_prospects_path
+
     # Visiting prospects_path should redirect to CAS
     fill_in "username", with: "admin"
     fill_in "password", with: "any password"

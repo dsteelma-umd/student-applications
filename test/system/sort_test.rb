@@ -11,6 +11,8 @@ class SortTest < ApplicationSystemTestCase
 
     User.create(cas_directory_id: "sorter", name: "sorter", admin: false)
     visit admin_prospects_path
+    assert_current_path admin_prospects_path
+
     fill_in "username", with: "sorter"
     fill_in "password", with: "any password"
     click_button "Login"

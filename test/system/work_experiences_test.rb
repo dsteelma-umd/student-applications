@@ -10,6 +10,8 @@ class WorkExperiencesTest < ApplicationSystemTestCase
     page.set_rack_session(prospect_params: all_valid)
     page.set_rack_session(prospect_step: "work_experience")
     visit new_prospect_path
+    assert_current_path new_prospect_path
+
     assert page.has_content?("Work Experience")
 
     click_link "Add Work Experience"

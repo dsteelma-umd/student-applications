@@ -8,6 +8,8 @@ class FilterAvailableTimesTest < ApplicationSystemTestCase
 
     User.create(cas_directory_id: "filterer", name: "filterer", admin: false)
     visit admin_prospects_path
+    assert_current_path admin_prospects_path
+
     fill_in "username", with: "filterer"
     fill_in "password", with: "any password"
     click_button "Login"
@@ -25,7 +27,7 @@ class FilterAvailableTimesTest < ApplicationSystemTestCase
     page.assert_selector("#prospect_#{students['Rolling'].id}")
 
     find("#filter-prospects").click
-    assert page.find("#filter-modal").visible?
+    assert_selector "#filter-modal", visible: true
 
     find("#available_time-0-9").click
     assert find("input#available_time-0-9")["checked"]

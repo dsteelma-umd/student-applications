@@ -11,6 +11,8 @@ class ReloadPageTest < ApplicationSystemTestCase
     page.set_rack_session(prospect_step: "skills")
 
     visit new_prospect_path
+
+    assert_current_path new_prospect_path
     assert page.has_content?("Skills")
 
     skill_id = "prospect_skill_ids_#{Skill.promoted.sample.id}"
@@ -42,6 +44,7 @@ class ReloadPageTest < ApplicationSystemTestCase
 
     click_button "Back"
     click_button "Continue"
+    assert page.has_content?("Skills")
 
     within("#skills .nested-fields:nth-child(1)") do
       el_id = find("input[id$='_name']")[:id]

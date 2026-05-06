@@ -8,6 +8,8 @@ class AdminEditTest < ApplicationSystemTestCase
 
     User.create(cas_directory_id: "editor", name: "editor", admin: true)
     visit admin_prospects_path
+    assert_current_path admin_prospects_path
+
     fill_in "username", with: "editor"
     fill_in "password", with: "any password"
     click_button "Login"

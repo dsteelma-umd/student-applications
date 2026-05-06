@@ -7,6 +7,8 @@ class ResetFormTest < ApplicationSystemTestCase
     # put some basic information into the first step and hit "Reset"'
     page.current_window.resize_to(2048, 2048)
     visit root_path
+    assert_current_path root_path
+
     click_link "Apply!"
 
     fill_in("Directory", with: "myIdentifier")

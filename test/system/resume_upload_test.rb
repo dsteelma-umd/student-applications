@@ -19,6 +19,7 @@ class ResumeUploadTest < ApplicationSystemTestCase
       page.set_rack_session(prospect_params: all_valid)
 
       visit new_prospect_path
+      assert_current_path new_prospect_path
 
       10.times do
         click_button "Continue"
@@ -66,6 +67,7 @@ class ResumeUploadTest < ApplicationSystemTestCase
     page.set_rack_session(prospect_params: all_valid)
 
     visit new_prospect_path
+    assert_current_path new_prospect_path
 
     10.times do
       click_button "Continue"

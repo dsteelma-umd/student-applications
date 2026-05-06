@@ -11,6 +11,8 @@ class SkillsTest < ApplicationSystemTestCase
     page.set_rack_session(prospect_step: "skills")
 
     visit new_prospect_path
+
+    assert_current_path new_prospect_path
     assert page.has_content?("Skills")
 
     skill_id = "prospect_skill_ids_#{Skill.promoted.sample.id}"

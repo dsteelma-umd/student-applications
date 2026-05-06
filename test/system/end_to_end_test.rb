@@ -8,6 +8,8 @@ class EndToEndTest < ApplicationSystemTestCase
     # pretty boring test, since it's the exact same as out integration
     # test..just to get the ball rollin'
     visit root_path
+
+    assert_current_path root_path
     click_link "Apply!"
 
     fill_in("Directory", with: "myIdentifier")
@@ -86,6 +88,8 @@ class EndToEndTest < ApplicationSystemTestCase
 
     assert page.has_content?("Submitted")
     visit root_path
+
+    assert_current_path root_path
     assert page.has_content?("Apply")
 
     email = ActionMailer::Base.deliveries.last

@@ -17,6 +17,7 @@ class AvailabilityTest < ApplicationSystemTestCase
     page.set_rack_session(prospect_params: all_valid)
 
     visit new_prospect_path
+    assert_current_path new_prospect_path
 
     10.times do
       click_button "Continue"
@@ -63,6 +64,7 @@ class AvailabilityTest < ApplicationSystemTestCase
     page.set_rack_session(prospect_params: all_valid)
 
     visit new_prospect_path
+    assert_current_path new_prospect_path
 
     10.times do
       click_button "Continue"
@@ -87,8 +89,8 @@ class AvailabilityTest < ApplicationSystemTestCase
     # but let's put the total times higher..
     fill_in("prospect_available_hours_per_week", with: 10_000)
 
-    assert_equal 5, find_all(:css, "input[type=checkbox]:checked", visible: false).length
-    assert_equal 5, find_all(:css, "td.success").length
+    assert_selector(:css, "input[type=checkbox]:checked", visible: false, count: 5)
+    assert_selector(:css, "td.success", count: 5)
 
     # we do a little dance...
     click_button "Continue"
@@ -101,7 +103,7 @@ class AvailabilityTest < ApplicationSystemTestCase
     click_button "Back"
 
     assert page.has_field?("prospect_available_hours_per_week", visible: true, with: 5)
-    assert_equal 5, find_all(:css, "input[type=checkbox]:checked", visible: false).length
-    assert_equal 5, find_all(:css, "td.success").length
+    assert_selector(:css, "input[type=checkbox]:checked", visible: false, count: 5)
+    assert_selector(:css, "td.success", count: 5)
   end
 end

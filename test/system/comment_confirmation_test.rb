@@ -4,6 +4,9 @@ require "application_system_test_case"
 
 class CommentConfirmationTest < ApplicationSystemTestCase
   test "go to Comment Confirmation page and follow the change links" do
+    visit root_path
+    assert_current_path root_path
+
     # we can fast-forward to the skills step
     fixture = prospects(:all_valid)
     all_valid = fixture.attributes
@@ -21,6 +24,7 @@ class CommentConfirmationTest < ApplicationSystemTestCase
     page.set_rack_session(prospect_step: "comments_confirmation")
 
     visit new_prospect_path
+    assert_current_path new_prospect_path
     assert page.has_content?("Confirmation")
     assert page.has_content?("Fall 2017")
 
